@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - WebNexo</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #4A44C6;
+            --accent: #FF6584;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #1e1e1e;
+            --text-light: #f8f9fa;
+            --text-muted: #adb5bd;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-accent: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-light);
+            overflow-x: hidden;
+            background-color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--text-light);
+            line-height: 1.3;
+        }
+        
+        p, .text-muted {
+            color: var(--text-muted) !important;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            background-color: rgba(18, 18, 18, 0.9);
+            height: 90px;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background:#000000;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-right: 10px;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-main {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-light);
+            line-height: 1;
+        }
+        
+        .logo-sub {
+            font-size: 0.7rem;
+            color: var(--primary);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 0.5rem;
+            color: var(--text-light) !important;
+            position: relative;
+            padding: 0.5rem 0.8rem !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .navbar-toggler {
+            border: none;
+            padding: 0.25rem 0.5rem;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+        /* For smaller screens */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background: var(--darker);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .navbar-nav {
+        text-align: left; /* Change from center to left */
+    }
+    
+    .nav-link {
+        margin: 0.5rem 0;
+        padding: 0.8rem 1rem !important;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        justify-content: flex-start; /* Ensure left alignment */
+    }
+    
+    .nav-link:hover,
+    .nav-link.active {
+        background: rgba(108, 99, 255, 0.1);
+    }
+}
+        
+        /* Service Hero Section */
+        .service-hero {
+            background: rgb(24, 24, 24);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 0 3rem;
+        }
+        
+        .service-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+        }
+        
+        .service-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .service-hero-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        .breadcrumb {
+            background: transparent;
+            justify-content: center;
+            margin-bottom: 0;
+        }
+        
+        .breadcrumb-item a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb-item a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb-item.active {
+            color: var(--primary);
+        }
+        
+        .breadcrumb-item + .breadcrumb-item::before {
+            color: var(--text-muted);
+        }
+        
+        /* Services Detail Section */
+        .services-detail-section {
+            padding: 4rem 0;
+            background-color: var(--darker);
+        }
+        
+        .service-detail-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 100%;
+            background-color: var(--light);
+            position: relative;
+            z-index: 1;
+            margin-bottom: 2rem;
+        }
+        
+        .service-detail-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        
+        .service-detail-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .service-detail-card:hover::before {
+            opacity: 0.05;
+        }
+        
+        .service-detail-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            background: var(--gradient);
+            color: white;
+            font-size: 2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-detail-card:hover .service-detail-icon {
+            transform: scale(1.1);
+        }
+        
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+        
+        .service-features li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: white;
+        }
+        
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .service-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+        
+        .service-delivery {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            color: var(--text-muted);
+        }
+        
+        /* Process Section */
+        .process-section {
+            padding: 4rem 0;
+            background-color: var(--dark);
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+        }
+        
+        .process-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .process-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient);
+            z-index: -1;
+        }
+        
+        @media (max-width: 768px) {
+            .process-step:not(:last-child)::after {
+                display: none;
+            }
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            padding: 4rem 0;
+            background-color: var(--darker);
+        }
+        
+        .accordion-button {
+            background-color: var(--light);
+            color: var(--text-light);
+            font-weight: 500;
+            padding: 1.2rem 1.5rem;
+            border: none;
+            box-shadow: none;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: var(--light);
+            color: var(--text-light);
+            box-shadow: none;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: var(--primary);
+        }
+        
+        .accordion-body {
+            background-color: var(--light);
+            color: var(--text-muted);
+            padding: 1.2rem 1.5rem;
+        }
+        
+        .accordion-item {
+            border: none;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 4rem 0;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-description {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #000000;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-right: 10px;
+        }
+        
+        .footer-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-logo-main {
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+        
+        .footer-logo-sub {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .footer-about {
+            margin-bottom: 2rem;
+            max-width: 100%;
+            color: var(--text-muted);
+        }
+        
+        .footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #2d3748;
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        
+        /* Buttons */
+        .btn {
+            border-radius: 10px;
+            font-weight: 500;
+            padding: 0.8rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+        
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn-light {
+            background: white;
+            color: var(--dark);
+        }
+        
+        .btn-light:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .service-hero {
+                padding: 7rem 0 2rem;
+            }
+            
+            .services-detail-section, .process-section, 
+            .faq-section, .cta-section {
+                padding: 3rem 0;
+            }
+            
+            .service-detail-card {
+                margin-bottom: 1.5rem;
+            }
+            
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .logo-icon, .footer-logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.8rem;
+            }
+            
+            .logo-main, .footer-logo-main {
+                font-size: 1.5rem;
+            }
+            
+            .logo-sub, .footer-logo-sub {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="logo" href="index.html">
+                <div class="logo-wrapper">
+                    <img src="images/logo.png" alt="WebNexo Logo" class="logo-image" style="width: 256px; margin-left: -36px;">
+                </div>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="service.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="project.html">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pricing.html">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Service Hero Section -->
+    <section class="service-hero">
+        <div class="container">
+            <div class="service-hero-content" data-aos="fade-up">
+                <h1 class="service-hero-title">Our Services</h1>
+                
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li class="breadcrumb-item active">Services</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Detail Section -->
+    <section class="services-detail-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Comprehensive Web Solutions</h2>
+                <p class="text-muted lead">We offer a wide range of services to meet your digital needs</p>
+            </div>
+            <br><br>
+
+            <div class="row">
+                <!-- Business Websites -->
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card service-detail-card shadow-sm h-100" style="margin-top: -20px;">
+                        <div class="card-body p-4">
+                            <div class="service-detail-icon">
+                                <i class="bi bi-laptop"></i>
+                            </div>
+                            <h3 class="text-center mb-3">Business Websites</h3>
+                            <p class="text-muted text-center mb-4">Professional websites designed to showcase your business and convert visitors into customers.</p>
+                            
+                            <ul class="service-features">
+                                <li>Fully responsive design that works on all devices</li>
+                                <li>Custom design tailored to your brand identity</li>
+                                <li>Contact forms with email integration</li>
+                                <li>Image galleries and portfolio sections</li>
+                                <li>Google Maps integration for location-based businesses</li>
+                                <li>SEO optimization for better search engine visibility</li>
+                                <li>Social media integration</li>
+                                <li>Fast loading times and optimized performance</li>
+                            </ul>
+                            
+                            <div class="service-price text-center">Starting at ₹3,500</div>
+                            
+                            <div class="service-delivery">
+                                <i class="bi bi-clock"></i>
+                                <span>Delivery in 5-7 business days</span>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <a href="https://wa.me/918111822008?text=Hi%20WebNexo%2C%20I'm%20interested%20in%20a%20Business%20Website" target="_blank" class="btn btn-primary">Get Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br><br>
+
+                <!-- Web Applications -->
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200" style=" margin-top: 10px; ">
+                    <div class="card service-detail-card shadow-sm h-100" style="margin-top: -20px;">
+                        <div class="card-body p-4">
+                            <div class="service-detail-icon">
+                                <i class="bi bi-code-square"></i>
+                            </div>
+                            <h3 class="text-center mb-3">Web Applications</h3>
+                            <p class="text-muted text-center mb-4">Custom web applications with advanced functionality to streamline your business processes.</p>
+                            
+                            <ul class="service-features">
+                                <li>Custom functionality based on your requirements</li>
+                                <li>Admin panel for easy content management</li>
+                                <li>User authentication and role-based access</li>
+                                <li>Database integration with MySQL</li>
+                                <li>Booking and reservation systems</li>
+                                <li>Inventory management features</li>
+                                <li>Payment gateway integration</li>
+                                <li>Reporting and analytics dashboard</li>
+                            </ul>
+                            
+                            <div class="service-price text-center">Starting at ₹8,000</div>
+                            
+                            <div class="service-delivery">
+                                <i class="bi bi-clock"></i>
+                                <span>Delivery in 10-14 business days</span>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <a href="https://wa.me/918111822008?text=Hi%20WebNexo%2C%20I'm%20interested%20in%20a%20Web%20Application" target="_blank" class="btn btn-primary">Get Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br><br>
+
+                <!-- E-commerce Solutions -->
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card service-detail-card shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="service-detail-icon">
+                                <i class="bi bi-cart"></i>
+                            </div>
+                            <h3 class="text-center mb-3">E-commerce Solutions</h3>
+                            <p class="text-muted text-center mb-4">Complete online store solutions to help you sell products and services online.</p>
+                            
+                            <ul class="service-features">
+                                <li>Product catalog with categories and filters</li>
+                                <li>Shopping cart and checkout process</li>
+                                <li>Multiple payment gateway integration</li>
+                                <li>Inventory management system</li>
+                                <li>Order tracking and management</li>
+                                <li>Customer account creation and management</li>
+                                <li>Email notifications for orders</li>
+                                <li>Admin dashboard for store management</li>
+                            </ul>
+                            
+                            <div class="service-price text-center">Starting at ₹12,000</div>
+                            
+                            <div class="service-delivery">
+                                <i class="bi bi-clock"></i>
+                                <span>Delivery in 15-20 business days</span>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <a href="https://wa.me/918111822008?text=Hi%20WebNexo%2C%20I'm%20interested%20in%20an%20E-commerce%20Solution" target="_blank" class="btn btn-primary">Get Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br><br><br><br>
+
+                <!-- Hosting & Deployment -->
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400" style="margin-top: 10px;">
+                    <div class="card service-detail-card shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="service-detail-icon">
+                                <i class="bi bi-cloud-arrow-up"></i>
+                            </div>
+                            <h3 class="text-center mb-3">Hosting & Deployment</h3>
+                            <p class="text-muted text-center mb-4">Complete hosting solutions to get your website or application online and accessible to users.</p>
+                            
+                            <ul class="service-features">
+                                <li>Domain registration and setup</li>
+                                <li>Web hosting configuration</li>
+                                <li>SSL certificate installation</li>
+                                <li>Email account setup</li>
+                                <li>Database setup and configuration</li>
+                                <li>Website deployment and testing</li>
+                                <li>Google My Business integration</li>
+                                <li>Ongoing maintenance and support</li>
+                            </ul>
+                            
+                            <div class="service-price text-center">Setup charged separately</div>
+                            
+                            <div class="service-delivery">
+                                <i class="bi bi-clock"></i>
+                                <span>Setup completed in 1-2 business days</span>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <a href="https://wa.me/918111822008?text=Hi%20WebNexo%2C%20I'm%20interested%20in%20Hosting%20%26%20Deployment%20services" target="_blank" class="btn btn-primary">Get Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Our Development Process</h2>
+                <p class="text-muted lead">A streamlined approach to deliver quality results on time</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-lg-3 process-step" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-number">1</div>
+                    <h4>Discovery & Planning</h4>
+                    <p class="text-muted">We discuss your requirements, goals, and target audience to create a detailed project plan.</p>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 process-step" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-number">2</div>
+                    <h4>Design & Prototyping</h4>
+                    <p class="text-muted">We create wireframes and design mockups for your approval before starting development.</p>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 process-step" data-aos="fade-up" data-aos-delay="300">
+                    <div class="process-number">3</div>
+                    <h4>Development</h4>
+                    <p class="text-muted">Our developers build your website or application using the latest technologies and best practices.</p>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 process-step" data-aos="fade-up" data-aos-delay="400">
+                    <div class="process-number">4</div>
+                    <h4>Testing & Launch</h4>
+                    <p class="text-muted">We thoroughly test your project across devices and browsers before deploying it to a live server.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="text-muted lead">Find answers to common questions about our services</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item" data-aos="fade-up" data-aos-delay="100">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" 
+        type="button" 
+        data-bs-toggle="collapse" 
+        data-bs-target="#faq1"
+        style="background-color: #fff; color: #000;">
+    How long does it take to complete a website?
+</button>
+
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    The timeline depends on the complexity of your project. A basic business website typically takes 5-7 business days, while more complex web applications can take 2-3 weeks. We provide a detailed timeline during the planning phase.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item" data-aos="fade-up" data-aos-delay="200">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Do you provide hosting and domain services?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, we offer complete hosting and domain registration services. We can help you choose the right hosting plan for your needs and handle the entire setup process. Hosting and domain charges are separate from development costs.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item" data-aos="fade-up" data-aos-delay="300">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Can I update my website content myself?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    For web applications, we include an admin panel that allows you to update content easily. For static websites, we can either provide training on how to make simple updates or offer maintenance packages where we handle updates for you.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item" data-aos="fade-up" data-aos-delay="400">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    What payment methods do you accept?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We accept bank transfers, UPI payments, and other digital payment methods. We require a 50% advance to start the project, with the remaining 50% due upon completion before final delivery.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item" data-aos="fade-up" data-aos-delay="500">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    Do you provide ongoing support after the project is completed?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, we offer ongoing support packages that include technical assistance, security updates, and minor content changes. The duration of free support varies by package, after which you can choose to continue with a maintenance plan.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div data-aos="fade-up">
+                <h2 class="cta-title">Ready to Start Your Project?</h2>
+                <p class="cta-description">Contact us today for a free consultation and quote. Let's discuss how we can bring your digital vision to life.</p>
+                
+                <div class="d-flex flex-wrap gap-3 justify-content-center">
+                    <a href="https://wa.me/918111822008" target="_blank" class="btn btn-light btn-lg">
+                        <i class="bi bi-whatsapp me-2"></i>Start a Project
+                    </a>
+                    <a href="index.html#contact" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-envelope me-2"></i>Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <div class="footer-logo">
+                        <img src="images/logo.png" alt="WebNexo Logo" class="footer-logo-img" style="width: 315px; margin-left: -46px;">
+                    </div>
+
+                    <p class="footer-about">
+                        We create stunning websites and powerful web applications that drive results. 
+                        Fast delivery, affordable pricing, and exceptional quality.
+                    </p>
+
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="service.html">Services</a></li>
+                        <li><a href="index.html#projects">Projects</a></li>
+                        <li><a href="index.html#pricing">Pricing</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4 mb-5 mb-md-0">
+                    <h4 class="footer-heading">Our Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="service.html">Web Development</a></li>
+                        <li><a href="service.html">Web Applications</a></li>
+                        <li><a href="service.html">E-commerce Solutions</a></li>
+                        <li><a href="service.html">UI/UX Design</a></li>
+                        <li><a href="service.html">Website Maintenance</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-telephone me-2"></i> +91 81118 22008</li>
+                        <li><i class="bi bi-telephone me-2"></i> +91 9778237224</li>
+                        <li><i class="bi bi-whatsapp me-2"></i> +91 81118 22008</li>
+                        <li><i class="bi bi-whatsapp me-2"></i> +91 9778237224</li>
+                        <li><i class="bi bi-envelope me-2"></i> contact@webnexo.com</li>
+                        <li><i class="bi bi-clock me-2"></i> 24x7</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 WebNexo. All Rights Reserved. | Made with WebNexo Team</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>

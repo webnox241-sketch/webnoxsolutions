@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebNexo — Professional Web Development</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #4A44C6;
+            --accent: #FF6584;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #1e1e1e;
+            --text-light: #f8f9fa;
+            --text-muted: #adb5bd;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-accent: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-light);
+            overflow-x: hidden;
+            background-color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--text-light);
+            line-height: 1.3;
+        }
+        
+        p, .text-muted {
+            color: var(--text-muted) !important;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            background-color: rgba(18, 18, 18, 0.9);
+            height: 90px;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background:#000000;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-right: 10px;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-main {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-light);
+            line-height: 1;
+        }
+        
+        .logo-sub {
+            font-size: 0.7rem;
+            color: var(--primary);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 0.5rem;
+            color: var(--text-light) !important;
+            position: relative;
+            padding: 0.5rem 0.8rem !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .navbar-toggler {
+            border: none;
+            padding: 0.25rem 0.5rem;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+        /* For smaller screens */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background: var(--darker);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .navbar-nav {
+        text-align: left; /* Change from center to left */
+    }
+    
+    .nav-link {
+        margin: 0.5rem 0;
+        padding: 0.8rem 1rem !important;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        justify-content: flex-start; /* Ensure left alignment */
+    }
+    
+    .nav-link:hover,
+    .nav-link.active {
+        background: rgba(108, 99, 255, 0.1);
+    }
+}
+        /* Hero Section */
+        .hero {
+            background: rgb(24, 24, 24);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            padding: 7rem 0 4rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 100%;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        
+        .hero-image {
+            position: relative;
+            margin-top: 2rem;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+        
+        /* Services Section */
+        .services-section {
+            padding: 4rem 0;
+            background-color: var(--darker);
+        }
+        
+        .bg-light-custom {
+            background-color: var(--darker) !important;
+        }
+        
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 100%;
+            background-color: var(--light);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .service-card:hover::before {
+            opacity: 0.05;
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            background: var(--gradient);
+            color: white;
+            font-size: 1.8rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+        
+        /* About Section */
+        .about-section {
+            padding: 4rem 0;
+            background-color: var(--darker);
+        }
+        
+        .stats-counter {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .section-title.text-start::after {
+            left: 0;
+            transform: none;
+        }
+        
+        /* Projects Section */
+        .projects-section {
+            padding: 4rem 0;
+            background-color: var(--dark);
+            position: relative;
+        }
+        
+        .projects-carousel {
+            position: relative;
+            overflow: hidden;
+            padding: 0 0.5rem;
+            cursor: grab;
+        }
+        
+        .projects-carousel:active {
+            cursor: grabbing;
+        }
+        
+        .projects-container {
+            display: flex;
+            transition: transform 0.5s ease;
+            gap: 1.5rem;
+        }
+        
+        .project-card {
+            flex: 0 0 calc(100% - 1rem);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: var(--light);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+        
+        .project-description {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tech-tag {
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .carousel-indicators {
+            position: relative;
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .carousel-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-indicator.active {
+            background-color: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        /* Process Section */
+        .process-section {
+            padding: 4rem 0;
+            background-color: var(--dark);
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+        }
+        
+        .process-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .process-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient);
+            z-index: -1;
+        }
+        
+        @media (max-width: 768px) {
+            .process-step:not(:last-child)::after {
+                display: none;
+            }
+        }
+        
+        /* Pricing Section */
+        .pricing-section {
+            padding: 4rem 0;
+            background-color: var(--darker);
+        }
+        
+        .pricing-card {
+            transition: transform 0.3s ease;
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 100%;
+            background-color: var(--light);
+            margin-bottom: 1.5rem;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .pricing-card.featured {
+            border: 2px solid var(--primary);
+            position: relative;
+        }
+        
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--gradient);
+            color: white;
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-bottom-left-radius: 12px;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            padding: 4rem 0;
+            background: var(--dark);
+        }
+        
+        .contact-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            background: var(--light);
+        }
+        
+        .contact-info {
+            background: var(--gradient);
+            color: white;
+            padding: 2rem;
+            height: 100%;
+        }
+        
+        .contact-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-text h5 {
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+        
+        .contact-text p {
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+        
+        .contact-form {
+            padding: 2rem;
+        }
+        
+        .form-control {
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            border: 1px solid #2d3748;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            background-color: var(--darker);
+            color: var(--text-light);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+            background-color: var(--darker);
+            color: var(--text-light);
+        }
+        
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #000000;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-right: 10px;
+        }
+        
+        .footer-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-logo-main {
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+        
+        .footer-logo-sub {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .footer-about {
+            margin-bottom: 2rem;
+            max-width: 100%;
+            color: var(--text-muted);
+        }
+        
+        .footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #2d3748;
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        
+        /* Buttons */
+        .btn {
+            border-radius: 10px;
+            font-weight: 500;
+            padding: 0.8rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+        
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Responsive Adjustments */
+        @media (min-width: 576px) {
+            .project-card {
+                flex: 0 0 calc(50% - 1rem);
+            }
+            
+            .hero-stats {
+                gap: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2.2rem;
+            }
+        }
+        @media (max-width: 768px) {
+  .floating img {
+      margin-left: 0 !important;
+      margin-top: -20px;
+  }
+}
+
+        
+        @media (min-width: 768px) {
+            .hero {
+                padding: 8rem 0 6rem;
+            }
+            
+            .hero-image {
+                margin-top: 0;
+            }
+            
+            .services-section, .about-section, .projects-section, 
+            .pricing-section, .contact-section {
+                padding: 6rem 0;
+            }
+            
+            .footer {
+                padding: 4rem 0 2rem;
+            }
+            
+            .project-card {
+                flex: 0 0 calc(50% - 1rem);
+            }
+            
+            .contact-info, .contact-form {
+                padding: 3rem;
+            }
+            
+            .stats-counter {
+                font-size: 2.5rem;
+            }
+            
+            .hero-stats {
+                margin-top: 3rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .project-card {
+                flex: 0 0 calc(33.333% - 1.5rem);
+            }
+            
+            .logo-icon, .footer-logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.8rem;
+            }
+            
+            .logo-main, .footer-logo-main {
+                font-size: 1.5rem;
+            }
+            
+            .logo-sub, .footer-logo-sub {
+                font-size: 0.75rem;
+            }
+            
+            .hero-subtitle {
+                max-width: 600px;
+            }
+            
+            .footer-about {
+                max-width: 300px;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="logo" href="#">
+                <div class="logo-wrapper">
+    <img src="images/logo.png" alt="WebNexo Logo" class="logo-image" style="width: 256px; margin-left: -36px;">
+</div>
+
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="service.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="project.html">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pricing.html">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content" data-aos="fade-right">
+                    <span class="hero-badge">Professional Web Solutions</span>
+                    <h1 class="hero-title">Transform Your Digital Presence With Expert Developers</h1>
+                    <p class="hero-subtitle">We create stunning websites and powerful web applications that drive results. Fast delivery, affordable pricing, and exceptional quality.</p>
+                    
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <a href="mailto:webnexo241@gmail.com" class="btn btn-light btn-lg px-4">
+    <i class="fa fa-envelope me-2"></i>Start a Project
+</a>
+
+                        <a href="#projects" class="btn btn-outline-light btn-lg px-4">
+                            <i class="bi bi-play-circle me-2"></i>View Our Work
+                        </a>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Projects Completed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">7 Days</div>
+                            <div class="stat-label">Avg. Delivery Time</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Client Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 hero-image" data-aos="fade-left" data-aos-delay="200">
+                    <div class="floating">
+                        <img src="images/deskto.png.png" class="img-fluid rounded-3 shadow-lg" alt="Web Development" style="    margin-top: -72px;
+    margin-left: 130px;
+    width: 500px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="about-section bg-light-custom">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                    <h2 class="section-title text-start">About WebNexo</h2>
+                    <p class="lead mb-4">We are a dedicated team of developers passionate about creating exceptional web experiences.</p>
+                    
+                    <div class="mb-4">
+                        <h5>Our Expertise</h5>
+<p>
+We create high-quality, scalable, and user-focused digital solutions designed to meet your business goals. 
+Our approach ensures smooth performance, modern design, and reliable functionality from start to finish.
+</p>
+
+                    </div>
+                    
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                <span>Fast Delivery</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                <span>Affordable Pricing</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                <span>Quality Code</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                <span>Ongoing Support</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <div class="row g-3 text-center">
+                        <div class="col-6">
+                            <div class="p-4 bg-dark rounded shadow-sm">
+                                <div class="stats-counter">50+</div>
+                                <p class="mb-0 text-muted">Projects Completed</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-4 bg-dark rounded shadow-sm">
+                                <div class="stats-counter">40+</div>
+                                <p class="mb-0 text-muted">Happy Clients</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-4 bg-dark rounded shadow-sm">
+                                <div class="stats-counter">5+</div>
+                                <p class="mb-0 text-muted">Years Experience</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-4 bg-dark rounded shadow-sm">
+                                <div class="stats-counter">100%</div>
+                                <p class="mb-0 text-muted">Satisfaction Rate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section bg-light-custom" style="margin-top: -128px;">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Our Services</h2>
+                <p class="text-muted lead">Comprehensive web solutions tailored to your business needs</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card service-card shadow-sm h-100">
+                        <div class="card-body p-4 text-center">
+                            <div class="feature-icon">
+                                <i class="bi bi-laptop"></i>
+                            </div>
+                            <h4 class="mb-3">Business Websites</h4>
+                            <p class="text-muted mb-4">Professional static or dynamic websites with contact forms, galleries, and Google Maps integration.</p>
+                            <div class="mt-auto">
+                                <span class="h5 text-primary">Starting at ₹3,500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card service-card shadow-sm h-100">
+                        <div class="card-body p-4 text-center">
+                            <div class="feature-icon">
+                                <i class="bi bi-code-square"></i>
+                            </div>
+                            <h4 class="mb-3">Web Applications</h4>
+                            <p class="text-muted mb-4">Custom web apps with booking systems, inventory management, and admin panels using PHP + MySQL.</p>
+                            <div class="mt-auto">
+                                <span class="h5 text-primary">Starting at ₹8,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card service-card shadow-sm h-100">
+                        <div class="card-body p-4 text-center">
+                            <div class="feature-icon">
+                                <i class="bi bi-cloud-arrow-up"></i>
+                            </div>
+                            <h4 class="mb-3">Hosting & Deployment</h4>
+                            <p class="text-muted mb-4">Complete domain registration, hosting setup, Google My Business integration, and deployment services.</p>
+                            <div class="mt-auto">
+                                <span class="h5 text-primary">Setup charged separately</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Our Recent Projects</h2>
+            <p class="text-center text-muted mb-5" data-aos="fade-up" data-aos-delay="100">
+                Check out some of our latest work across various industries
+            </p>
+
+            <div class="projects-carousel" id="projectsCarousel">
+                <div class="projects-container" id="projectsContainer">
+
+                    <!-- Project 1: Ezer -->
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Ezer project">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Ezer</h3>
+                            <p class="project-description">
+                                Simple, practical site with clear, actionable strategy sections and smooth reading flow.
+                            </p>
+
+                            <!-- Transparent Button -->
+                            <a href="https://ezer.ae/" target="_blank"
+                               style="
+                                   display:inline-block;
+                                   padding:8px 20px;
+                                   border:2px solid rgb(145 145 145);
+                                   background:transparent;
+                                   color:rgb(145 145 145);
+                                   text-decoration:none;
+                                   border-radius:30px;
+                                   font-weight:500;
+                                   transition:0.3s;
+                                   margin-top:10px;
+                               "
+                               onmouseover="this.style.background='rgba(0,0,0,0.1)'"
+                               onmouseout="this.style.background='transparent'"
+                            >
+                                View Live Website
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Masterdentel -->
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Masterdentel">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Masterdentel</h3>
+                            <p class="project-description">
+                                Friendly, caring dentistry site highlighting general, cosmetic & specialist treatments.
+                            </p>
+
+                            <a href="https://demo.pixellmedia.in/newmasters/" target="_blank"
+                               style="
+                                   display:inline-block;
+                                   padding:8px 20px;
+                                   border:2px solid rgb(145 145 145);
+                                   background:transparent;
+                                   color:rgb(145 145 145);
+                                   text-decoration:none;
+                                   border-radius:30px;
+                                   font-weight:500;
+                                   transition:0.3s;
+                                   margin-top:10px;
+                               "
+                               onmouseover="this.style.background='rgba(0,0,0,0.1)'"
+                               onmouseout="this.style.background='transparent'"
+                            >
+                                View Live Website
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Alrashidi -->
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Alrashidi">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Alrashidi</h3>
+                            <p class="project-description">
+                                Business website with clean design and clear service offerings.
+                            </p>
+
+                            <a href="https://demo.pixellmedia.in/alrashidi_old/" target="_blank"
+                               style="
+                                   display:inline-block;
+                                   padding:8px 20px;
+                                   border:2px solid rgb(145 145 145);
+                                   background:transparent;
+                                   color:rgb(145 145 145);
+                                   text-decoration:none;
+                                   border-radius:30px;
+                                   font-weight:500;
+                                   transition:0.3s;
+                                   margin-top:10px;
+                               "
+                               onmouseover="this.style.background='rgba(0,0,0,0.1)'"
+                               onmouseout="this.style.background='transparent'"
+                            >
+                                View Live Website
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Anthony Peters -->
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Anthony Peters Management">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Anthony Peters Management</h3>
+                            <p class="project-description">
+                                Management consulting website with strategic insight and measurable impact.
+                            </p>
+
+                            <a href="https://demo.pixellmedia.in/anthonypeters/" target="_blank"
+                               style="
+                                   display:inline-block;
+                                   padding:8px 20px;
+                                   border:2px solid rgb(145 145 145);
+                                   background:transparent;
+                                   color:rgb(145 145 145);
+                                   text-decoration:none;
+                                   border-radius:30px;
+                                   font-weight:500;
+                                   transition:0.3s;
+                                   margin-top:10px;
+                               "
+                               onmouseover="this.style.background='rgba(0,0,0,0.1)'"
+                               onmouseout="this.style.background='transparent'"
+                            >
+                                View Live Website
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 5: AEX Digital -->
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" 
+                                 alt="AEX Digital Marketing">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">AEX Digital Marketing</h3>
+                            <p class="project-description">
+                                Digital marketing agency website with modern design and clear service offerings.
+                            </p>
+
+                            <a href="https://demo.pixellmedia.in/aex/" target="_blank"
+                               style="
+                                   display:inline-block;
+                                   padding:8px 20px;
+                                   border:2px solid rgb(145 145 145);
+                                   background:transparent;
+                                   color:rgb(145 145 145);
+                                   text-decoration:none;
+                                   border-radius:30px;
+                                   font-weight:500;
+                                   transition:0.3s;
+                                   margin-top:10px;
+                               "
+                               onmouseover="this.style.background='rgba(0,0,0,0.1)'"
+                               onmouseout="this.style.background='transparent'"
+                            >
+                                View Live Website
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 6: Shop Softwear -->
+                    <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Shop Softwear">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Shop Softwear</h3>
+                            <p class="project-description">
+                                Ecommerce storefront with product listings, cart system, and clean modular structure.
+                            </p>
+
+                            <a href="https://demo.pixellmedia.in/resseller/frontend/" target="_blank"
+                               style="
+                                   display:inline-block;
+                                   padding:8px 20px;
+                                   border:2px solid rgb(145 145 145);
+                                   background:transparent;
+                                   color:rgb(145 145 145);
+                                   text-decoration:none;
+                                   border-radius:30px;
+                                   font-weight:500;
+                                   transition:0.3s;
+                                   margin-top:10px;
+                               "
+                               onmouseover="this.style.background='rgba(0,0,0,0.1)'"
+                               onmouseout="this.style.background='transparent'"
+                            >
+                                View Live Website
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="carousel-indicators" id="carouselIndicators"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    
+
+    <!-- Pricing Section -->
+    <!-- <section id="pricing" class="pricing-section">
+        <div class="container py-5" style="margin-top: -145px;">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Pricing Plans</h2>
+                <p class="text-muted lead">Simple, transparent pricing with no hidden fees</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card pricing-card shadow-sm h-100">
+                        <div class="card-body p-4 text-center">
+                            <h5 class="card-title" style="color: white;">Basic Website</h5>
+                            <div class="display-5 fw-bold my-3 text-primary">₹3,500</div>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2" style="color: white;"><i class="bi bi-check text-success me-2" style="color: white;"></i>Up to 5 pages</li>
+                                <li class="mb-2" style="color: white;"><i class="bi bi-check text-success me-2" style="color: white;"></i>Responsive design</li>
+                                <li class="mb-2" style="color: white;"><i class="bi bi-check text-success me-2" style="color: white;"></i>Contact form</li>
+                                <li class="mb-2" style="color: white;"><i class="bi bi-check text-success me-2" style="color: white;"></i>1 month support</li>
+                                <li class="mb-2 text-muted" style="color: white;"><i class="bi bi-x text-muted me-2" style="color: white;"></i>No admin panel</li>
+                            </ul>
+                            <a href="https://wa.me/918111822008?text=Hi%20WebNexo%2C%20I'm%20interested%20in%20the%20Basic%20Website%20package" target="_blank" class="btn btn-outline-primary w-100">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card pricing-card shadow-sm h-100 featured">
+                        <div class="card-body p-4 text-center">
+                            <h5 class="card-title" style="color: white;">Web Application</h5>
+                            <div class="display-5 fw-bold my-3 text-primary">₹8,000</div>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2" style="color: white;"><i class="bi bi-check text-success me-2" style="color: white;"></i>Custom features</li>
+                                <li class="mb-2" style="color: white;"><i class="bi bi-check text-success me-2" style="color: white;"></i>Admin panel</li>
+                                <li class="mb-2" style="color: white;"><i class="bi bi-check text-success me-2" style="color: white;"></i>Database integration</li>
+                                <li class="mb-2" style="color: white;"><i class="bi bi-check text-success me-2" style="color: white;"></i>2 months support</li>
+                                <li class="mb-2" style="color: white;"><i class="bi bi-check text-success me-2" style="color: white;"></i>User authentication</li>
+                            </ul>
+                            <a href="https://wa.me/918111822008?text=Hi%20WebNexo%2C%20I'm%20interested%20in%20the%20Web%20Application%20package" target="_blank" class="btn btn-primary w-100">Get Quote</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card pricing-card shadow-sm h-100">
+                        <div class="card-body p-4 text-center">
+                            <h5 class="card-title" style="color: white;">Custom Solution</h5>
+                            <div class="display-5 fw-bold my-3 text-primary">Custom</div>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2" style="color: white;"><i class="bi bi-check text-success me-2" style="color: white;"></i>Tailored to your needs</li>
+                                <li class="mb-2" style="color: white;"><i class="bi bi-check text-success me-2" style="color: white;"></i>Advanced functionality</li>
+                                <li class="mb-2" style="color: white;"><i class="bi bi-check text-success me-2" style="color: white;"></i>Extended support</li>
+                                <li class="mb-2" style="color: white;"><i class="bi bi-check text-success me-2" style="color: white;"></i>Scalable architecture</li>
+                                <li class="mb-2" style="color: white;"><i class="bi bi-check text-success me-2" style="color: white;"></i>Priority development</li>
+                            </ul>
+                            <a href="https://wa.me/918111822008?text=Hi%20WebNexo%2C%20I%20need%20a%20custom%20solution%20for%20my%20project" target="_blank" class="btn btn-outline-primary w-100">Discuss Project</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5" data-aos="fade-up">
+                <p class="text-muted">50% advance required to start project. Hosting & domain charges separate.</p>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Contact Section -->
+     <section class="process-section" style=" margin-top: -52px;">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Our Development Process</h2>
+                <p class="text-muted lead">A streamlined approach to deliver quality results on time</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-lg-3 process-step" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-number">1</div>
+                    <h4>Discovery & Planning</h4>
+                    <p class="text-muted">We discuss your requirements, goals, and target audience to create a detailed project plan.</p>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 process-step" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-number">2</div>
+                    <h4>Design & Prototyping</h4>
+                    <p class="text-muted">We create wireframes and design mockups for your approval before starting development.</p>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 process-step" data-aos="fade-up" data-aos-delay="300">
+                    <div class="process-number">3</div>
+                    <h4>Development</h4>
+                    <p class="text-muted">Our developers build your website or application using the latest technologies and best practices.</p>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 process-step" data-aos="fade-up" data-aos-delay="400">
+                    <div class="process-number">4</div>
+                    <h4>Testing & Launch</h4>
+                    <p class="text-muted">We thoroughly test your project across devices and browsers before deploying it to a live server.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="contact-section" id="contact" style="margin-top: -22px;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
+            <p class="text-center text-muted mb-5" data-aos="fade-up" data-aos-delay="100">Ready to start your project? Contact us today for a free consultation!</p>
+            
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="contact-card">
+                        <div class="row g-0">
+                            <div class="col-lg-5">
+                                <div class="contact-info">
+                                    <h3 class="contact-title">Let's Talk About Your Project</h3>
+                                    
+                                    <div class="contact-detail">
+                                        <div class="contact-icon">
+                                            <i class="bi bi-telephone"></i>
+                                        </div>
+                                        <div class="contact-text">
+                                            <h5>Call Us</h5>
+                                            <p>+91 81118 22008</p>
+                                            <p>+91 9778237224</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="contact-detail">
+                                        <div class="contact-icon">
+                                            <i class="bi bi-whatsapp"></i>
+                                        </div>
+                                        <div class="contact-text">
+                                            <h5>WhatsApp</h5>
+                                            <p>+91 81118 22008</p>
+                                            <p>+91 9778237224</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="contact-detail">
+                                        <div class="contact-icon">
+                                            <i class="bi bi-envelope"></i>
+                                        </div>
+                                        <div class="contact-text">
+                                            <h5>Email Us</h5>
+                                            <p>contact@webnexo.com</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="contact-detail">
+                                        <div class="contact-icon">
+                                            <i class="bi bi-clock"></i>
+                                        </div>
+                                        <div class="contact-text">
+                                            <h5>Response Time</h5>
+                                            <p>Within 2 hours during business hours</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-7">
+                                <div class="contact-form">
+                                    <form id="contactForm">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <input type="text" class="form-control" placeholder="Your Name" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <input type="email" class="form-control" placeholder="Your Email" required>
+                                            </div>
+                                        </div>
+                                        
+                                        <input type="text" class="form-control" placeholder="Subject">
+                                        
+                                        <textarea class="form-control" rows="5" placeholder="Tell us about your project" required></textarea>
+                                        
+                                        <a href="https://wa.me/918111822008" target="_blank">
+                                            <button type="button" class="btn btn-primary btn-lg w-100">
+                                                Send Message
+                                            </button>
+                                        </a>
+                                        
+                                        <div id="formMsg" class="mt-3 text-center text-success" style="display:none">
+                                            <i class="bi bi-check-circle-fill me-2"></i>Thank you! We'll contact you soon.
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-5 mb-lg-0">
+
+                <div class="footer-logo">
+                    <img src="images/logo.png" alt="WebNexo Logo" class="footer-logo-img" style="width: 315px;
+    margin-left: -46px;">
+
+                    
+                </div>
+
+                <p class="footer-about">
+                    We create stunning websites and powerful web applications that drive results. 
+                    Fast delivery, affordable pricing, and exceptional quality.
+                </p>
+
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-4 mb-5 mb-md-0">
+                <h4 class="footer-heading">Our Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Web Development</a></li>
+                    <li><a href="#">Web Applications</a></li>
+                    <li><a href="#">E-commerce Solutions</a></li>
+                    <li><a href="#">UI/UX Design</a></li>
+                    <li><a href="#">Website Maintenance</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-4">
+                <h4 class="footer-heading">Contact Info</h4>
+                <ul class="footer-links">
+                    <li><i class="bi bi-telephone me-2"></i> +91 81118 22008</li>
+                    <li><i class="bi bi-telephone me-2"></i> +91 9778237224</li>
+                    <li><i class="bi bi-whatsapp me-2"></i> +91 81118 22008</li>
+                    <li><i class="bi bi-whatsapp me-2"></i> +91 9778237224</li>
+                    <li><i class="bi bi-envelope me-2"></i> contact@webnexo.com</li>
+                    <li><i class="bi bi-clock me-2"></i> 24x7</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2023 WebNexo. All Rights Reserved. | Made with WebNexo Team</p>
+        </div>
+    </div>
+</footer>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Projects Carousel with Swipe Functionality
+        const projectsContainer = document.getElementById('projectsContainer');
+        const projectsCarousel = document.getElementById('projectsCarousel');
+        const carouselIndicators = document.getElementById('carouselIndicators');
+        
+        let scrollAmount = 0;
+        let isDragging = false;
+        let startX = 0;
+        let currentX = 0;
+        let autoSlideInterval;
+        
+        function updateCarousel() {
+            const projectCardWidth = document.querySelector('.project-card').offsetWidth + 24; // card width + gap
+            const projectCards = document.querySelectorAll('.project-card');
+            const totalCards = projectCards.length;
+            const cardsPerView = Math.floor(projectsContainer.clientWidth / projectCardWidth) || 1;
+            const maxScroll = Math.max(0, (totalCards - cardsPerView) * projectCardWidth);
+            
+            // Create indicators
+            carouselIndicators.innerHTML = '';
+            const indicatorCount = Math.ceil(totalCards / cardsPerView);
+            
+            for (let i = 0; i < indicatorCount; i++) {
+                const indicator = document.createElement('div');
+                indicator.classList.add('carousel-indicator');
+                if (i === 0) indicator.classList.add('active');
+                indicator.addEventListener('click', () => {
+                    scrollAmount = i * projectCardWidth * cardsPerView;
+                    if (scrollAmount > maxScroll) scrollAmount = maxScroll;
+                    projectsContainer.style.transform = `translateX(-${scrollAmount}px)`;
+                    updateIndicators();
+                });
+                carouselIndicators.appendChild(indicator);
+            }
+            
+            // Boundary checks
+            if (scrollAmount < 0) scrollAmount = 0;
+            if (scrollAmount > maxScroll) scrollAmount = maxScroll;
+            
+            projectsContainer.style.transform = `translateX(-${scrollAmount}px)`;
+            updateIndicators();
+            
+            return { projectCardWidth, cardsPerView, maxScroll };
+        }
+        
+        function updateIndicators() {
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            const projectCardWidth = document.querySelector('.project-card').offsetWidth + 24;
+            const cardsPerView = Math.floor(projectsContainer.clientWidth / projectCardWidth) || 1;
+            const activeIndex = Math.floor(scrollAmount / (projectCardWidth * cardsPerView));
+            
+            indicators.forEach((indicator, index) => {
+                if (index === activeIndex) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+        
+        // Touch/Mouse events for swiping
+        projectsCarousel.addEventListener('mousedown', startDrag);
+        projectsCarousel.addEventListener('touchstart', startDrag);
+        
+        projectsCarousel.addEventListener('mousemove', drag);
+        projectsCarousel.addEventListener('touchmove', drag);
+        
+        projectsCarousel.addEventListener('mouseup', endDrag);
+        projectsCarousel.addEventListener('mouseleave', endDrag);
+        projectsCarousel.addEventListener('touchend', endDrag);
+        
+        function startDrag(e) {
+            isDragging = true;
+            startX = e.type.includes('mouse') ? e.pageX : e.touches[0].pageX;
+            projectsCarousel.style.cursor = 'grabbing';
+        }
+        
+        function drag(e) {
+            if (!isDragging) return;
+            e.preventDefault();
+            
+            currentX = e.type.includes('mouse') ? e.pageX : e.touches[0].pageX;
+            const diff = startX - currentX;
+            
+            // Calculate new scroll position
+            let newScrollAmount = scrollAmount + diff;
+            
+            // Boundary checks
+            const { maxScroll } = updateCarousel();
+            if (newScrollAmount < 0) newScrollAmount = 0;
+            if (newScrollAmount > maxScroll) newScrollAmount = maxScroll;
+            
+            projectsContainer.style.transform = `translateX(-${newScrollAmount}px)`;
+        }
+        
+        function endDrag(e) {
+            if (!isDragging) return;
+            isDragging = false;
+            projectsCarousel.style.cursor = 'grab';
+            
+            // Snap to closest card
+            const diff = startX - currentX;
+            const { projectCardWidth, cardsPerView, maxScroll } = updateCarousel();
+            
+            if (Math.abs(diff) > 50) { // Minimum drag distance to trigger slide
+                if (diff > 0) {
+                    // Swipe left
+                    scrollAmount = Math.min(scrollAmount + projectCardWidth * cardsPerView, maxScroll);
+                } else {
+                    // Swipe right
+                    scrollAmount = Math.max(scrollAmount - projectCardWidth * cardsPerView, 0);
+                }
+            }
+            
+            projectsContainer.style.transform = `translateX(-${scrollAmount}px)`;
+            updateIndicators();
+        }
+        
+        // Auto slide
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(() => {
+                const { projectCardWidth, cardsPerView, maxScroll } = updateCarousel();
+                
+                if (scrollAmount >= maxScroll) {
+                    scrollAmount = 0;
+                } else {
+                    scrollAmount += projectCardWidth * cardsPerView;
+                }
+                projectsContainer.style.transform = `translateX(-${scrollAmount}px)`;
+                updateIndicators();
+            }, 5000);
+        }
+        
+        // Pause auto slide on hover
+        projectsCarousel.addEventListener('mouseenter', () => {
+            clearInterval(autoSlideInterval);
+        });
+        
+        projectsCarousel.addEventListener('mouseleave', () => {
+            startAutoSlide();
+        });
+        
+        // Initialize carousel on load and resize
+        window.addEventListener('load', () => {
+            updateCarousel();
+            startAutoSlide();
+        });
+        
+        window.addEventListener('resize', () => {
+            updateCarousel();
+        });
+        
+        // Contact Form
+        const form = document.getElementById('contactForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('formMsg').style.display = 'block';
+            setTimeout(() => {
+                form.reset();
+                document.getElementById('formMsg').style.display = 'none';
+            }, 3000);
+        });
+        
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
